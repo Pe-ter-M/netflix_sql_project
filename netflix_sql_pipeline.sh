@@ -17,13 +17,5 @@ sudo docker exec -i postgres_alpine psql -U postgres -d netflix_db -c "COPY netf
 echo "Step 3: Verifying data load..."
 sudo docker exec -i postgres_alpine psql -U postgres -d netflix_db -c "SELECT COUNT(*) FROM netflix;"
 
-# 4. Run analysis queries
-echo "Step 4: Running business analysis queries..."
-echo "This may take a moment..."
-
-# Use interactive mode to handle the multi-query file properly
-sudo docker exec -i postgres_alpine psql -U postgres -d netflix_db << EOF
-\i /app/Solutions of 15 business problems.sql
-EOF
-
-echo "==========================================="
+# Use cat to pipe the file content directly (most reliable)
+cat "Solutions of 15 business problems.sql" | sudo docker exec -i postgres_alpine psql -U postgres -d netflix_db
