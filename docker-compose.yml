@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_alpine
+    environment:
+      POSTGRES_DB: netflix_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./netflix_titles.csv:/tmp/netflix_titles.csv
+      - .:/app  
+
+volumes:
+  postgres_data:
